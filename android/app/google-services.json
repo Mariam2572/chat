@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "359765822715",
+    "project_id": "chat-app-b1af2",
+    "storage_bucket": "chat-app-b1af2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:359765822715:android:a7599e9f9e93a20756b45e",
+        "android_client_info": {
+          "package_name": "com.example.chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD--EEj5VszocwG5bYE9kPceUi7rgVZA9c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
