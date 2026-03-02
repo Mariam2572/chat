@@ -1,6 +1,7 @@
 import 'package:chat/core/constant/firebase_constant.dart';
+import 'package:equatable/equatable.dart';
 
-class UserModel {
+class UserModel extends Equatable {
   final String? _userId;
   final String? _firstName;
   final String? _lastName;
@@ -14,12 +15,15 @@ class UserModel {
   String? get email => _email;
   String? get phoneNumber => _phoneNumber;
 
+  @override
+  List<Object?> get props => [_userId, _firstName, _lastName, _email, _phoneNumber];
+
   UserModel(
-      {required String? uesrId,
-      required String? firstName,
-      required String? lastName,
-      required String? email,
-      required String? phoneNumber})
+      { String? uesrId,
+       String? firstName,
+       String? lastName,
+       String? email,
+       String? phoneNumber})
       : _userId = uesrId,
         _firstName = firstName,
         _lastName = lastName,

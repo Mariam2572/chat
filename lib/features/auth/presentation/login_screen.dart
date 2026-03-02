@@ -1,8 +1,8 @@
-import 'package:chat/features/auth/cubit/user_cubit.dart';
-import 'package:chat/features/auth/data/repository/user_repo.dart';
-import 'package:chat/features/auth/widgets/login_form.dart';
-import 'package:chat/features/auth/widgets/login_header.dart';
-import 'package:chat/features/auth/widgets/register_link.dart';
+import 'package:chat/features/auth/data/repository/auth_repo.dart';
+import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:chat/features/auth/presentation/widgets/login_form.dart';
+import 'package:chat/features/auth/presentation/widgets/login_header.dart';
+import 'package:chat/features/auth/presentation/widgets/register_link.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => UserCubit(UserRepositoryImpl()),
+      create: (context) => AuthCubit(AuthRepositoryImpl()),
       child: Scaffold(
         backgroundColor: const Color(0xFF2B475E),
         body: ListView(

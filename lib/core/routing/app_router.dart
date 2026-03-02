@@ -1,5 +1,5 @@
-import 'package:chat/features/auth/login_screen.dart';
-import 'package:chat/features/auth/register_screen.dart';
+import 'package:chat/features/auth/presentation/login_screen.dart';
+import 'package:chat/features/auth/presentation/register_screen.dart';
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/features/home/chat_screen.dart';
 import 'package:flutter/material.dart';

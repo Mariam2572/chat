@@ -2,12 +2,12 @@
 import 'package:flutter/material.dart';
 
 class CustomTextFormField extends StatelessWidget {
-  Widget ?suffixIcon;
-  String hintText;
-  bool obscureText;
-  String ?Function(String?)? validator;
-  TextEditingController controller;
-   CustomTextFormField({super.key, 
+final  Widget ?suffixIcon;
+final  String hintText;
+final  bool obscureText;
+final  String ?Function(String?)? validator;
+final  TextEditingController controller;
+  const CustomTextFormField({super.key, 
     this.suffixIcon,
     required this.controller,
     required this.validator,

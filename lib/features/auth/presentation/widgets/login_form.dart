@@ -6,7 +6,7 @@ import 'package:chat/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../cubit/user_cubit.dart';
+import '../cubit/auth_cubit.dart';
 
 class LoginForm extends StatefulWidget {
   final TextEditingController emailController;
@@ -44,7 +44,7 @@ class _LoginFormState extends State<LoginForm> {
             hintText: 'Password',
           ),
           const SizedBox(height: 20),
-          BlocConsumer<UserCubit, UserState>(
+          BlocConsumer<AuthCubit, AuthState>(
           
             listener: (context, state) {
               if (state.isSuccess) {
@@ -58,7 +58,7 @@ class _LoginFormState extends State<LoginForm> {
               return CustomButton(
                 onPressed: () {
                   if (widget.formKey.currentState!.validate()) {
-                    context.read<UserCubit>().login(
+                    context.read<AuthCubit>().login(
                           widget.emailController.text,
                           widget.passwordController.text,
                         );

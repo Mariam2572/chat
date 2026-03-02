@@ -1,5 +1,5 @@
 import 'package:chat/core/theme/my_them.dart';
-import 'package:chat/features/auth/register_screen.dart';
+import 'package:chat/features/auth/presentation/register_screen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 

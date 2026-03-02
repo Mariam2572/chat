@@ -1,3 +1,4 @@
+import 'package:chat/core/di/service_locator.dart';
 import 'package:chat/core/routing/app_router.dart';
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/firebase_options.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  init();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
