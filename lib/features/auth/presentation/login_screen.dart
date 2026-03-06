@@ -1,3 +1,4 @@
+import 'package:chat/core/di/service_locator.dart';
 import 'package:chat/features/auth/data/repository/auth_repo.dart';
 import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/features/auth/presentation/widgets/login_form.dart';
@@ -5,6 +6,7 @@ import 'package:chat/features/auth/presentation/widgets/login_header.dart';
 import 'package:chat/features/auth/presentation/widgets/register_link.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -31,7 +33,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => AuthCubit(AuthRepositoryImpl()),
+      create: (context) => sl<AuthCubit>(),
       child: Scaffold(
         backgroundColor: const Color(0xFF2B475E),
         body: ListView(

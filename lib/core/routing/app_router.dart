@@ -1,17 +1,21 @@
+import 'package:chat/core/di/service_locator.dart';
+import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/features/auth/presentation/login_screen.dart';
 import 'package:chat/features/auth/presentation/register_screen.dart';
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/features/home/chat_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AppRouter {
-  Route onGenerateRoute(RouteSettings settings) {
+  static Route onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       // Define your routes here
       case Routes.login:
         return MaterialPageRoute(builder: (_) => const LoginScreen());
       case Routes.register:
-        return MaterialPageRoute(builder: (_) => const RegisterScreen());
+        return MaterialPageRoute(
+            builder: (_) => const RegisterScreen());
       case Routes.chat:
         return MaterialPageRoute(builder: (_) => const ChatScreen());
       default:

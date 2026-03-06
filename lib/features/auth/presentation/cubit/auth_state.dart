@@ -12,12 +12,12 @@ extension AuthStatusX on AuthState{
   List<Object?> get props => [state, user, errorMessage];
   final AuthStatus state;
   final UserModel? user;
-  final String? errorMessage;
+  final String errorMessage;
 
   const AuthState({
     this.state = AuthStatus.initial,
     this.user,
-    this.errorMessage,
+    this.errorMessage = '',
   });
 
   factory AuthState.initial() => const AuthState();
