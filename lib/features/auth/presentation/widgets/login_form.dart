@@ -1,6 +1,6 @@
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/core/validators/form_validator.dart';
-import 'package:chat/core/services/toast_service.dart';
+import 'package:chat/core/utils/toast_service.dart';
 import 'package:chat/widgets/custom_buttons.dart';
 import 'package:chat/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +51,7 @@ class _LoginFormState extends State<LoginForm> {
                 ToastService.showSuccess(context, 'Login Successfully');
                 Navigator.pushReplacementNamed(context, Routes.chat);
               } else if (state.isError) {
-                ToastService.showError(context, state.errorMessage ?? 'An error occurred');
+                ToastService.showError(context, state.errorMessage );
               }
             },
             builder: (context, state) {

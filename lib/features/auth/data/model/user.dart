@@ -1,5 +1,6 @@
 import 'package:chat/core/constant/firebase_constant.dart';
 import 'package:equatable/equatable.dart';
+import 'dart:convert';
 
 class UserModel extends Equatable {
   final String? _userId;
@@ -10,7 +11,7 @@ class UserModel extends Equatable {
 
   String? get firstName => _firstName;
   String? get lastName => _lastName;
-  String? get uesrId => _userId;
+  String? get userId => _userId;
   String? get name => _firstName;
   String? get email => _email;
   String? get phoneNumber => _phoneNumber;
@@ -18,13 +19,13 @@ class UserModel extends Equatable {
   @override
   List<Object?> get props => [_userId, _firstName, _lastName, _email, _phoneNumber];
 
-  UserModel(
-      { String? uesrId,
+  const UserModel(
+      { String? userId,
        String? firstName,
        String? lastName,
        String? email,
        String? phoneNumber})
-      : _userId = uesrId,
+      : _userId = userId,
         _firstName = firstName,
         _lastName = lastName,
         _email = email,
@@ -42,7 +43,7 @@ class UserModel extends Equatable {
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      uesrId: map[FirebaseConstants.uesrId] != null
+      userId: map[FirebaseConstants.uesrId] != null
           ? map[FirebaseConstants.uesrId] as String
           : null,
       firstName: map[FirebaseConstants.firstName] != null
@@ -59,6 +60,9 @@ class UserModel extends Equatable {
           : null,
     );
   }
+  String toJson() => json.encode(toMap());
+
+  factory UserModel.fromJson(String source) => UserModel.fromMap(json.decode(source));
 
   UserModel copyWith({
     String? userId,
@@ -68,7 +72,7 @@ class UserModel extends Equatable {
     String? phoneNumber,
   }) {
     return UserModel(
-      uesrId: userId ?? _userId,
+      userId: userId ?? _userId,
       firstName: firstName ?? _firstName,
       lastName: lastName ?? _lastName,
       email: email ?? _email,

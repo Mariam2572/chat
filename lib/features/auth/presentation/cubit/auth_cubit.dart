@@ -26,7 +26,7 @@ class AuthCubit extends Cubit<AuthState> {
       log('Login failed: ${e.errorMessage}');
     } catch (e) {
       emit(state.copyWith(
-          state: AuthStatus.error, errorMessage: 'An unexpected error occurred'));
+          state: AuthStatus.error, errorMessage: e.toString()));
       log('Login failed: $e');
     }
   }

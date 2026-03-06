@@ -1,15 +1,14 @@
-import 'dart:developer';
-
 import 'package:chat/core/routing/routes.dart';
+import 'package:chat/core/utils/toast_service.dart';
 import 'package:chat/core/validators/form_validator.dart';
-import 'package:chat/features/home/chat_screen.dart';
-import 'package:chat/core/helper/show_snack_bar.dart';
+import 'package:chat/features/auth/data/model/signup_request.dart';
+import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/widgets/custom_buttons.dart';
 import 'package:chat/widgets/custom_text_field.dart';
 import 'package:chat/core/theme/my_them.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -96,74 +95,62 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     CustomTextFormField(
                         obscureText: true,
                         controller: confirmPasswordController,
-                        validator: (text) => FormValidator.validateConfirmPassword(text, passwordController.text),
+                        validator: (text) =>
+                            FormValidator.validateConfirmPassword(
+                                text, passwordController.text),
                         hintText: 'Confirm Password'),
                   ],
                 ),
               ),
-              CustomButton(
-                  onPressed: () {
-                    register();
-                  },
-                  text: 'Register'),
-                  const SizedBox(height: 10,),
-            Center(
-              child: RichText(text:  TextSpan(
-                children: [
+              BlocConsumer<AuthCubit, AuthState>(
+                listener: (context, state) {
+                  if (state.isSuccess) {
+                    ToastService.showSuccess(context, 'Register Successfully');
+                    Navigator.pushReplacementNamed(context, Routes.chat);
+                  } else if (state.isError) {
+                    ToastService.showError(context, state.errorMessage);
+                  }
+                },
+                builder: (context, state) {
+                  return CustomButton(
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          context.read<AuthCubit>().signup(
+                                SignupRequest(
+                                  firstName: nameController.text,
+                                  lastName: nameController.text,
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                ),
+                              );
+                        }
+                      },
+                      text: 'Register');
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Center(
+                child: RichText(
+                    text: TextSpan(children: [
                   const TextSpan(
-                    text: 'Already have an account? ',
-                    style: TextStyle(color: Colors.white, fontSize: 16)
-                  ),
+                      text: 'Already have an account? ',
+                      style: TextStyle(color: Colors.white, fontSize: 16)),
                   TextSpan(
-                    text: 'Login',
-                    style: const TextStyle(color: AppTheme.light, fontSize: 16),
-                    recognizer: TapGestureRecognizer()..onTap = () {
-                      Navigator.pushNamed(context, Routes.login);
-                    }
-                  )
-                ]
-               )
-               ),
-            )
+                      text: 'Login',
+                      style:
+                          const TextStyle(color: AppTheme.light, fontSize: 16),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.pushNamed(context, Routes.login);
+                        })
+                ])),
+              )
             ],
           ),
         ),
       ),
     );
-  }
-
-  register() async {
-    if (formKey.currentState!.validate()) {
-      isLoading = true;
-      setState(() {});
-      try {
-        final credential =
-            await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: emailController.text,
-          password: passwordController.text,
-        );
-        if (!mounted) {
-          return;
-        }
-        snackBar(context, 'Register Successfully');
-        Navigator.pushReplacementNamed(context, ChatScreen.routName);
-      } on FirebaseAuthException catch (e) {
-        if (e.code == 'weak-password') {
-          log('The password provided is too weak.');
-          snackBar(context, 'weak-password');
-        } else if (e.code == 'email-already-in-use') {
-          snackBar(context, 'email-already-in-use');
-          log('The account already exists for that email.');
-          snackBar(context, 'The account already exists for that email.');
-        }
-      } catch (e) {
-        snackBar(context, '$e');
-
-        log(e.toString());
-      }
-
-      isLoading = false;
-      setState(() {});
-    }
   }
 }
