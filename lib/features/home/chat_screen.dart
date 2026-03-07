@@ -1,24 +1,26 @@
-
+import 'package:chat/core/routing/routes.dart';
+import 'package:chat/core/utils/toast_service.dart';
+import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/features/home/firebase_utils.dart';
 import 'package:chat/model/message_model.dart';
 import 'package:chat/core/theme/my_them.dart';
 import 'package:chat/widgets/chat_bubble.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ChatScreen extends StatefulWidget {
+class ChatScreenBody extends StatefulWidget {
+  const ChatScreenBody({super.key});
 
-   const ChatScreen({super.key});
-
-static const String routName = 'Chat Screen';
+  static const String routName = 'Chat Screen';
 
   @override
-  State<ChatScreen> createState() => _ChatScreenState();
+  State<ChatScreenBody> createState() => _ChatScreenBodyState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
-  String text='';
+class _ChatScreenBodyState extends State<ChatScreenBody> {
+  String text = '';
 
-  TextEditingController controller =TextEditingController();
+  TextEditingController controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,28 @@ class _ChatScreenState extends State<ChatScreen> {
             const Text(
               'Chat',
               style: TextStyle(color: AppTheme.light),
+            ),
+            const Spacer(),
+            BlocListener<AuthCubit, AuthState>(
+              listener: (context, state) {
+                // TODO: implement listener
+                if (state.isUnauthenticated) {
+                  ToastService.showSuccess(context, 'Logout Successfully');
+                  Navigator.pushReplacementNamed(context, Routes.login);
+                } else if (state.isError) {
+                  ToastService.showError(context, state.errorMessage );
+                }
+              },
+              child: IconButton(
+                onPressed: () {
+                  context.read<AuthCubit>().logout();
+                  
+                },
+                icon: const Icon(
+                  Icons.logout,
+                  color: AppTheme.light,
+                ),
+              ),
             )
           ],
         ),
@@ -53,49 +77,36 @@ class _ChatScreenState extends State<ChatScreen> {
           padding: const EdgeInsets.all(16),
           child: TextField(
             controller: controller,
-          
             decoration: InputDecoration(
-              hintText: 'Send Message',
-              suffixIcon:  InkWell(
-                onTap: () {
-                  add();
-                  setState(() {
-                    
-                  });
-                },
-                child: const Icon(Icons.send,
-                color: AppTheme.primary,
+                hintText: 'Send Message',
+                suffixIcon: InkWell(
+                  onTap: () {
+                    add();
+                    setState(() {});
+                  },
+                  child: const Icon(
+                    Icons.send,
+                    color: AppTheme.primary,
+                  ),
                 ),
-              ),
-              enabledBorder: OutlineInputBorder(
-
-                borderRadius: BorderRadius.circular(20),
-                borderSide: const BorderSide(
-                  color: AppTheme.primary,
-                  width: 2
-                )
-              ) ,
-              focusedBorder: OutlineInputBorder(
-
-                borderRadius: BorderRadius.circular(20),
-                borderSide: const BorderSide(
-                  color: AppTheme.primary,
-                  width: 2
-                )
-              )
-            ),
+                enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide:
+                        const BorderSide(color: AppTheme.primary, width: 2)),
+                focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide:
+                        const BorderSide(color: AppTheme.primary, width: 2))),
           ),
         ),
-   ] ),
+      ]),
     );
-
   }
 
   void add() {
     Message message = Message(message: text);
     FirebaseUtils.addMessage(message);
-    text = controller.text ;
+    text = controller.text;
     controller.clear();
-
   }
 }

@@ -17,6 +17,10 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     if (userJson == null) return null;
     return UserModel.fromJson(userJson);
   }
+  @override
+  Future<void> removeUser() {
+    return _cacheService.remove(userCacheKey);
+  }
   
 }
 const String userCacheKey = 'cached_user';

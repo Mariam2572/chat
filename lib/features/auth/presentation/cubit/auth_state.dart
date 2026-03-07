@@ -1,10 +1,11 @@
 part of 'auth_cubit.dart';
-enum AuthStatus { initial, loading, success, error }
+enum AuthStatus { initial, loading, success, error , unauthenticated }
 extension AuthStatusX on AuthState{
   bool get isInitial => state == AuthStatus.initial;
   bool get isLoading => state == AuthStatus.loading;
   bool get isSuccess => state == AuthStatus.success;
   bool get isError => state == AuthStatus.error;
+  bool get isUnauthenticated => state == AuthStatus.unauthenticated;
 }
 @immutable
  class AuthState extends Equatable {

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract class CacheService {
   Future<void> setString(String key, String value);
   Future<String?> getString(String key);
+  Future<void> remove(String key);
 }
 
 class CacheServiceImpl implements CacheService {
@@ -26,6 +27,12 @@ CacheServiceImpl() {
   Future<void> setString(String key, String value) async {
       final sharedPreferences = await _sharePreCompleter.future;
      sharedPreferences.setString(key, value);
+  }
+  
+  @override
+  Future<void> remove(String key) {
+      final sharedPreferences = _sharePreCompleter.future;
+     return sharedPreferences.then((prefs) => prefs.remove(key));
   }
   
 }

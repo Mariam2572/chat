@@ -1,4 +1,3 @@
-import 'package:chat/core/di/service_locator.dart';
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/core/utils/toast_service.dart';
 import 'package:chat/core/validators/form_validator.dart';
@@ -39,120 +38,117 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool isLoading = false;
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-                  create: (context) => sl<AuthCubit>(),
-      child: Scaffold(
-        backgroundColor: AppTheme.primary,
-        body: ModalProgressHUD(
-          inAsyncCall: isLoading,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .08,
+    return Scaffold(
+      backgroundColor: AppTheme.primary,
+      body: ModalProgressHUD(
+        inAsyncCall: isLoading,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height * .08,
+              ),
+              Column(
+                children: [
+                  Image.asset('assets/images/scholar.png'),
+                  const Text(
+                    'Scholar Chat',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 32, color: Colors.white),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: MediaQuery.of(context).size.height * .08,
+              ),
+              const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Text(
+                  'Register',
+                  style: TextStyle(fontSize: 25, color: Colors.white),
                 ),
-                Column(
+              ),
+              Form(
+                key: formKey,
+                child: Column(
                   children: [
-                    Image.asset('assets/images/scholar.png'),
-                    const Text(
-                      'Scholar Chat',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 32, color: Colors.white),
+                    CustomTextFormField(
+                        validator: FormValidator.validateName,
+                        controller: nameController,
+                        hintText: 'Name'),
+                    CustomTextFormField(
+                        validator: FormValidator.validateEmail,
+                        controller: emailController,
+                        hintText: 'E-mail'),
+                    CustomTextFormField(
+                      suffixIcon: InkWell(
+                          onTap: () {
+                            isClick = !isClick;
+                          },
+                          child: const Icon(Icons.remove_red_eye_outlined)),
+                      obscureText: isClick == false ? true : false,
+                      controller: passwordController,
+                      validator: FormValidator.validatePassword,
+                      hintText: 'Password',
                     ),
+                    CustomTextFormField(
+                        obscureText: true,
+                        controller: confirmPasswordController,
+                        validator: (text) =>
+                            FormValidator.validateConfirmPassword(
+                                text, passwordController.text),
+                        hintText: 'Confirm Password'),
                   ],
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * .08,
-                ),
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Text(
-                    'Register',
-                    style: TextStyle(fontSize: 25, color: Colors.white),
-                  ),
-                ),
-                Form(
-                  key: formKey,
-                  child: Column(
-                    children: [
-                      CustomTextFormField(
-                          validator: FormValidator.validateName,
-                          controller: nameController,
-                          hintText: 'Name'),
-                      CustomTextFormField(
-                          validator: FormValidator.validateEmail,
-                          controller: emailController,
-                          hintText: 'E-mail'),
-                      CustomTextFormField(
-                        suffixIcon: InkWell(
-                            onTap: () {
-                              isClick = !isClick;
-                            },
-                            child: const Icon(Icons.remove_red_eye_outlined)),
-                        obscureText: isClick == false ? true : false,
-                        controller: passwordController,
-                        validator: FormValidator.validatePassword,
-                        hintText: 'Password',
-                      ),
-                      CustomTextFormField(
-                          obscureText: true,
-                          controller: confirmPasswordController,
-                          validator: (text) =>
-                              FormValidator.validateConfirmPassword(
-                                  text, passwordController.text),
-                          hintText: 'Confirm Password'),
-                    ],
-                  ),
-                ),
-                BlocConsumer<AuthCubit, AuthState>(
-                  listener: (context, state) {
-                    if (state.isSuccess) {
-                      ToastService.showSuccess(
-                          context, 'Register Successfully');
-                      Navigator.pushReplacementNamed(context, Routes.chat);
-                    } else if (state.isError) {
-                      ToastService.showError(context, state.errorMessage);
-                    }
-                  },
-                  builder: (context, state) {
-                    return CustomButton(
-                        onPressed: () {
-                          if (formKey.currentState!.validate()) {
-                            context.read<AuthCubit>().signup(
-                                  SignupRequest(
-                                    firstName: nameController.text,
-                                    lastName: nameController.text,
-                                    email: emailController.text,
-                                    password: passwordController.text,
-                                  ),
-                                );
-                          }
-                        },
-                        text: 'Register');
-                  },
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Center(
-                  child: RichText(
-                      text: TextSpan(children: [
-                    const TextSpan(
-                        text: 'Already have an account? ',
-                        style: TextStyle(color: Colors.white, fontSize: 16)),
-                    TextSpan(
-                        text: 'Login',
-                        style: const TextStyle(
-                            color: AppTheme.light, fontSize: 16),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            Navigator.pushNamed(context, Routes.login);
-                          })
-                  ])),
-                )
-              ],
-            ),
+              ),
+              BlocConsumer<AuthCubit, AuthState>(
+                listener: (context, state) {
+                  if (state.isSuccess) {
+                    ToastService.showSuccess(
+                        context, 'Register Successfully');
+                    Navigator.pushReplacementNamed(context, Routes.chat);
+                  } else if (state.isError) {
+                    ToastService.showError(context, state.errorMessage);
+                  }
+                },
+                builder: (context, state) {
+                  return CustomButton(
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          context.read<AuthCubit>().signup(
+                                SignupRequest(
+                                  firstName: nameController.text,
+                                  lastName: nameController.text,
+                                  email: emailController.text,
+                                  password: passwordController.text,
+                                ),
+                              );
+                        }
+                      },
+                      text: 'Register');
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Center(
+                child: RichText(
+                    text: TextSpan(children: [
+                  const TextSpan(
+                      text: 'Already have an account? ',
+                      style: TextStyle(color: Colors.white, fontSize: 16)),
+                  TextSpan(
+                      text: 'Login',
+                      style: const TextStyle(
+                          color: AppTheme.light, fontSize: 16),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.pushNamed(context, Routes.login);
+                        })
+                ])),
+              )
+            ],
           ),
         ),
       ),
