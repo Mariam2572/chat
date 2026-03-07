@@ -1,6 +1,9 @@
 import 'package:chat/core/routing/routes.dart';
 import 'package:chat/core/utils/toast_service.dart';
+import 'package:chat/core/utils/toast_service.dart';
 import 'package:chat/core/validators/form_validator.dart';
+import 'package:chat/features/auth/data/model/signup_request.dart';
+import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/features/auth/data/model/signup_request.dart';
 import 'package:chat/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:chat/widgets/custom_buttons.dart';
@@ -8,6 +11,7 @@ import 'package:chat/widgets/custom_text_field.dart';
 import 'package:chat/core/theme/my_them.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 
@@ -98,6 +102,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         validator: (text) =>
                             FormValidator.validateConfirmPassword(
                                 text, passwordController.text),
+                        validator: (text) =>
+                            FormValidator.validateConfirmPassword(
+                                text, passwordController.text),
                         hintText: 'Confirm Password'),
                   ],
                 ),
@@ -136,6 +143,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: RichText(
                     text: TextSpan(children: [
                   const TextSpan(
+                      text: 'Already have an account? ',
+                      style: TextStyle(color: Colors.white, fontSize: 16)),
                       text: 'Already have an account? ',
                       style: TextStyle(color: Colors.white, fontSize: 16)),
                   TextSpan(
